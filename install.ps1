@@ -3,7 +3,7 @@
 $ErrorActionPreference = 'Stop'
 
 $pyw = (Get-Command pythonw.exe -ErrorAction SilentlyContinue).Source
-if (-not $pyw) { throw 'Không tìm thấy pythonw.exe trong PATH. Hãy cài Python 3.10+ trước.' }
+if (-not $pyw) { throw 'pythonw.exe not found in PATH. Please install Python 3.10+ first.' }
 $tools = Join-Path $PSScriptRoot 'tools'
 $classes = 'HKCU:\Software\Classes'
 
@@ -18,7 +18,7 @@ Set-ItemProperty -LiteralPath $cfn -Name 'Icon' -Value 'imageres.dll,-5302'
 Set-ItemProperty -LiteralPath $cfn -Name 'MultiSelectModel' -Value 'Player'
 Set-ItemProperty -LiteralPath "$cfn\command" -Name '(default)' -Value "`"$pyw`" `"$tools\copy_file_name.py`" `"%1`""
 
-# ---------- Chuyển đổi định dạng ảnh ----------
+# ---------- Convert image ----------
 $exts = 'jpg','jpeg','jfif','png','webp','avif','bmp','gif','tif','tiff','ico','heic','heif',
         'cr2','cr3','nef','arw','dng','orf','rw2','raf','pef','srw'
 $appliesTo = ($exts | ForEach-Object { "System.FileExtension:=.$_" }) -join ' OR '
@@ -28,7 +28,7 @@ $menu = "$classes\ExplorerTools.ImageConvert"
 Remove-Key $ic; Remove-Key $menu
 
 New-Item -Path $ic -Force | Out-Null
-Set-ItemProperty -LiteralPath $ic -Name 'MUIVerb' -Value 'Chuyển đổi định dạng ảnh'
+Set-ItemProperty -LiteralPath $ic -Name 'MUIVerb' -Value 'Convert image to'
 Set-ItemProperty -LiteralPath $ic -Name 'Icon' -Value 'imageres.dll,-70'
 Set-ItemProperty -LiteralPath $ic -Name 'AppliesTo' -Value $appliesTo
 Set-ItemProperty -LiteralPath $ic -Name 'ExtendedSubCommandsKey' -Value 'ExplorerTools.ImageConvert'
@@ -61,4 +61,4 @@ foreach ($i in $items) {
     Set-ItemProperty -LiteralPath "$k\command" -Name '(default)' -Value "`"$pyw`" `"$tools\image_convert.py`" $($i[2]) $($i[3]) `"%1`""
 }
 
-Write-Host 'Đã cài: "Copy file name" và "Chuyển đổi định dạng ảnh".'
+Write-Host 'Installed: "Copy file name" and "Convert image to".'

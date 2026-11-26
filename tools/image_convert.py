@@ -98,7 +98,7 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             errors.append(f"{Path(f).name}: {e}")
     if errors:
-        ctypes.windll.user32.MessageBoxW(0, "\n".join(errors), "Image Convert - lỗi", 0x10)
+        ctypes.windll.user32.MessageBoxW(0, "\n".join(errors), "Convert image - error", 0x10)
         return 2
     return 0
 
